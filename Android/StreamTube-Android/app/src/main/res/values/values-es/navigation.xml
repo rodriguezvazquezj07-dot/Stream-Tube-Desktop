@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_subs">Suscripciones</string>
+    <string name="nav_you">Tú</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_subscribe">Suscribirse</string>
+    <string name="action_subscribed">Suscrito</string>
+    <string name="home_all">Todo</string>
+    <string name="home_recent">Subidos recientemente</string>
+    <string name="home_gaming">Videojuegos</string>
+    <string name="home_music">Música</string>
+    <string name="home_movies">Películas y tráilers</string>
+    <string name="home_podcasts">Pódcasts</string>
+    <string name="home_live">En directo</string>
+    <string name="home_no_recent">No hay subidas recientes</string>
+    <string name="home_empty">Aún no hay nada aquí</string>
+    <string name="home_subscribe">Suscríbete a canales y sus vídeos nuevos de las últimas dos semanas aparecerán aquí.</string>
+    <string name="home_refresh">Desliza hacia abajo para actualizar.</string>
+</resources>
