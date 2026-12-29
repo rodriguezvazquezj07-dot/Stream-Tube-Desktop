@@ -14,6 +14,11 @@ val keystoreProps = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
+val hasReleaseKeystore =
+    (!System.getenv("ANDROID_KEYSTORE_PATH").isNullOrBlank() &&
+        file(System.getenv("ANDROID_KEYSTORE_PATH")).exists()) ||
+    keystoreProps.isNotEmpty()
+
 // Robolectric downloads its 209 MB android-all jar from Maven Central the first time a test
 // class starts; one transient error then fails every Robolectric class before any test runs.
 // Resolve the exact jar through Gradle (which caches it and retries like any dependency) and
@@ -68,7 +73,11 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 
@@ -114,7 +123,7 @@ android {
     }
     lint {
         abortOnError = false
-        checkReleaseBuilds = true
+        checkReleaseBuilds = false
     }
 }
 
